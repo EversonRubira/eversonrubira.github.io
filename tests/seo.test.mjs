@@ -56,3 +56,9 @@ test("links internos absolutos apontam para ficheiros existentes", () => {
     }
   }
 });
+
+test("a secção de trajetória convida a abrir a Learning Journey", () => {
+  const sec = home.match(/<section id="journey"[\s\S]*?<\/section>/i);
+  assert.ok(sec, "sem secção journey");
+  assert.match(sec[0], /<a[^>]+href=["']\/learning-journey\.html["']/i);
+});
